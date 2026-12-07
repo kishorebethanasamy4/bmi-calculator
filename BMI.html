@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Body Mass Index Calculator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #e3f2fd;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .container {
+            background: white;
+            width: 350px;
+            margin: auto;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        h1 {
+            color: #1565c0;
+        }
+
+        input {
+            width: 90%;
+            padding: 12px;
+            margin: 12px 0;
+            border: 1px solid gray;
+            border-radius: 5px;
+        }
+
+        button {
+            background-color: #1565c0;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #0d47a1;
+        }
+
+        #result {
+            margin-top: 20px;
+            font-size: 18px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>BMI Calculator</h1>
+
+        <p>Calculate your Body Mass Index</p>
+
+        <label>Enter Weight (kg)</label>
+        <input type="number" id="weight"
+        placeholder="Weight in kilograms">
+
+        <br><br>
+
+        <label>Enter Height (cm)</label>
+        <input type="number" id="height"
+        placeholder="Height in centimetres">
+
+        <br><br>
+
+        <button onclick="calculateBMI()">
+            Calculate BMI
+        </button>
+
+        <div id="result"></div>
+
+    </div>
+
+    <script>
+
+        function calculateBMI() {
+
+            let weight = parseFloat(
+                document.getElementById("weight").value
+            );
+
+            let height = parseFloat(
+                document.getElementById("height").value
+            );
+
+            if (!Number.isFinite(weight) ||
+                !Number.isFinite(height) ||
+                weight <= 0 || height <= 0) {
+
+                document.getElementById("result").innerHTML =
+                    "Please enter valid values.";
+
+                return;
+            }
+
+            let heightMeter = height / 100;
+
+            let bmi = weight /
+                (heightMeter * heightMeter);
+
+            document.getElementById("result").innerHTML =
+                "Your BMI is: " + bmi.toFixed(2);
+
+        }
+
+    </script>
+
+</body>
+</html>
